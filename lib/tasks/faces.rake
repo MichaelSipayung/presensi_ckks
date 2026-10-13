@@ -68,3 +68,4 @@ namespace :faces do
     puts "Dihapus #{n} pengguna seed."
   end
 end
+ 
