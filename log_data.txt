@@ -1,0 +1,166 @@
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ bundle install
+Fetching gem metadata from https://rubygems.org/........
+Resolving dependencies...
+Bundle complete! 25 Gemfile dependencies, 129 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+1 installed gem you directly depend on is looking for funding.
+  Run `bundle fund` for details
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ ./bin/rails generate devise:install
+      create  config/initializers/devise.rb
+      create  config/locales/devise.en.yml
+===============================================================================
+
+Depending on your application's configuration some manual setup may be required:
+
+  1. Ensure you have defined default url options in your environments files. Here
+     is an example of default_url_options appropriate for a development environment
+     in config/environments/development.rb:
+
+       config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
+
+     In production, :host should be set to the actual host of your application.
+
+     * Required for all applications. *
+
+  2. Ensure you have defined root_url to *something* in your config/routes.rb.
+     For example:
+
+       root to: "home#index"
+     
+     * Not required for API-only Applications *
+
+  3. Ensure you have flash messages in app/views/layouts/application.html.erb.
+     For example:
+
+       <p class="notice"><%= notice %></p>
+       <p class="alert"><%= alert %></p>
+
+     * Not required for API-only Applications *
+
+  4. You can copy Devise views (for customization) to your app by running:
+
+       rails g devise:views
+       
+     * Not required *
+
+===============================================================================
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ ./bin/rails generate devise:User
+Could not find generator 'devise:User'. (Rails::Command::CorrectableNameError)
+Did you mean?  devise:erb
+Run `bin/rails generate --help` for more options.
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ ./bin/rails generate devise User
+      invoke  active_record
+      create    db/migrate/20261013073703_devise_create_users.rb
+      create    app/models/user.rb
+      invoke    test_unit
+      create      test/models/user_test.rb
+      create      test/fixtures/users.yml
+      insert    app/models/user.rb
+       route  devise_for :users
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ rails generate model Attendance user:references status:string latitude:decimal longitude:decimal
+      invoke  active_record
+      create    db/migrate/20261013074636_create_attendances.rb
+      create    app/models/attendance.rb
+      invoke    test_unit
+      create      test/models/attendance_test.rb
+      create      test/fixtures/attendances.yml
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ .bin/rails generate model PerformanceLog event_type:string gallery_size:integer best_similarity:float matched_user_id:in
+teger latency_ms:float
+bash: .bin/rails: No such file or directory
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ rails generate model PerformanceLog event_type:string gallery_size:integer best_similarity:float matched_user_id:integer
+ latency_ms:float
+      invoke  active_record
+      create    db/migrate/20261013074726_create_performance_logs.rb
+      create    app/models/performance_log.rb
+      invoke    test_unit
+      create      test/models/performance_log_test.rb
+      create      test/fixtures/performance_logs.yml
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ rails db:migrate
+== 20261013073703 DeviseCreateUsers: migrating ================================
+-- create_table(:users)
+   -> 0.0231s
+-- add_index(:users, :email, {unique: true})
+   -> 0.0097s
+== 20261013073703 DeviseCreateUsers: migrated (0.0332s) =======================
+
+== 20261013074636 CreateAttendances: migrating ================================
+-- create_table(:attendances)
+   -> 0.0258s
+== 20261013074636 CreateAttendances: migrated (0.0260s) =======================
+
+== 20261013074726 CreatePerformanceLogs: migrating ============================
+-- create_table(:performance_logs)
+   -> 0.0179s
+== 20261013074726 CreatePerformanceLogs: migrated (0.0181s) ===================
+
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ rails runner "puts User.column_names.inspect"
+["id", "email", "encrypted_password", "remember_created_at", "name", "face_ciphertext", "face_sketch", "enrolled_at", "created_at", "updated_at"]
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ touch config/initializers/face_matching.rb
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ mkdir -p app/services storage/ckks_keys bin
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ touch app/services/homomorphic_matching_service.rb
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ touch app/controllers/attendances_controller.rb
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ mkdir -p app/controllers/users
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ touch  app/controllers/users/registrations_controller.rb
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ touch  app/services/face_recognition_service.rb
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ mkdir  lib/engine
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ cp ../presensi_ai/lib/
+engine/        tasks/         tasks_archive/ 
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ cp ../presensi_ai/lib/engine/face_engine  lib/engine/
+'hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ ls lib/engine/
+face_engine
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ mkdir models
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ cp ../presensi_ai/models/face_detection_yunet_2023mar.onnx ../presensi_ai/models/face_recognition_sface_2021dec.onnx  models/
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ ls models/
+face_detection_yunet_2023mar.onnx  face_recognition_sface_2021dec.onnx
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ 
+
+hannah@DESKTOP-BBFNOIL:~/ckks_app$ cmake -GNinja  -S . -B build -DCMAKE_BUILD_TYPE=Release   -DCMAKE_TOOLCHAIN_FILE=/home/hannah/vcpkg/s
+cripts/buildsystems/vcpkg.cmake
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ZLIB: optimized;/home/hannah/vcpkg/installed/x64-linux/lib/libz.a;debug;/home/hannah/vcpkg/installed/x64-linux/debug/lib/libz.a (found version "1.3.2")  
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Microsoft SEAL -> Version 4.5.0 detected
+-- Microsoft SEAL -> Targets available: SEAL::seal
+-- Configuring done (3.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/hannah/ckks_app/build
+hannah@DESKTOP-BBFNOIL:~/ckks_app$ ninja -C build/
+ninja: Entering directory `build/'
+[2/2] Linking CXX executable ckks_match
+hannah@DESKTOP-BBFNOIL:~/ckks_app$ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_TOOLCHAIN_FILE=/home/hannah/vcpkg/scripts/buildsystems/vcpkg.cmake
+^C
+hannah@DESKTOP-BBFNOIL:~/ckks_app$ cp build/ckks_match ~/presensi_ckks/bin/ckks_match
+hannah@DESKTOP-BBFNOIL:~/ckks_app$ cd
+hannah@DESKTOP-BBFNOIL:~$ ls presensi_ckks/bin/
+brakeman           ci                 dev                importmap          kamal              rake               setup
+bundler-audit      ckks_match         docker-entrypoint  jobs               rails              rubocop            thrust
+hannah@DESKTOP-BBFNOIL:~$ ls presensi_ckks/bin/
+brakeman  bundler-audit  ci  ckks_match  dev  docker-entrypoint  importmap  jobs  kamal  rails  rake  rubocop  setup  thrust
+hannah@DESKTOP-BBFNOIL:~$ chmod +x presensi_ckks/
+.dockerignore   .gitignore      .ruby-version   Procfile.dev    bin/            lib/            public/         tmp/
+.git/           .kamal/         Dockerfile      README.md       config/         log/            script/         vendor/
+.gitattributes  .rubocop.yml    Gemfile         Rakefile        config.ru       log_data.txt    storage/        
+.github/        .ruby-lsp/      Gemfile.lock    app/            db/             models/         test/           
+hannah@DESKTOP-BBFNOIL:~$ chmod +x presensi_ckks/bin/ckks_match 
+hannah@DESKTOP-BBFNOIL:~$ cd presensi_
+bash: cd: presensi_: No such file or directory
+hannah@DESKTOP-BBFNOIL:~$ cd presensi_ckks/
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ ./bin/ckks_match keygen --keys storage/ckks_keys
+keygen selesai -> storage/ckks_keys
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ ls storage/ckks_keys/
+galois.key  parms.bin  public.key  relin.key  secret.key  sketch_proj.bin
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ touch app/services/homomorphic_matching_service.rb
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ echo "0.1,0.2,...(128 nilai)" | ./bin/ckks_match enroll --keys storage/ckks_keys
+terminate called after throwing an instance of 'std::invalid_argument'
+  what():  stod
+Aborted (core dumped)
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ chmod +x bin/ckks_match 
+hannah@DESKTOP-BBFNOIL:~/presensi_ckks$ 

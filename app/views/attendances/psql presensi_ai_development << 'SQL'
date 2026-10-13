@@ -1,0 +1,10 @@
+psql presensi_ai_development << 'SQL'
+INSERT INTO users (email, encrypted_password, name, sketch, tier2_vector, tier2_user_key, created_at, updated_at)
+SELECT 'bulk_' || g || '_' || md5(random()::text) || '@test.local', u.encrypted_password,
+       'bulk_' || g || '_' || u.id, u.sketch, u.tier2_vector, u.tier2_user_key, now(), now()
+FROM users u CROSS JOIN generate_series(10, 17) g
+WHERE u.name LIKE 'cal_%';
+ANALYZE users;
+SELECT count(*) FROM users;
+SQL
+TRIALS=100 rails performance:sketch_benchmark

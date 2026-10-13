@@ -1,0 +1,2 @@
+class PerformanceLog < ApplicationRecord
+end

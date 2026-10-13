@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  event_type: MyString
+  gallery_size: 1
+  best_similarity: 1.5
+  matched_user_id: 1
+  latency_ms: 1.5
+
+two:
+  event_type: MyString
+  gallery_size: 1
+  best_similarity: 1.5
+  matched_user_id: 1
+  latency_ms: 1.5
